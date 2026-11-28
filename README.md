@@ -84,8 +84,8 @@ ON uses `icon_on` and `color_on`; everything else uses the OFF icon and color.
 
 | Domain                     | ON when                                          |
 | -------------------------- | ------------------------------------------------ |
-| `cover`                    | state is `open`, or `current_position` is above 0 |
 | `climate`                  | state is anything except `off`                   |
+| `cover`                    | state is `open`, or `current_position` is above 0 |
 | `lock`                     | state is `unlocked`                              |
 | `media_player`             | state is `playing` or `on`                       |
 | `person`, `device_tracker` | state is `home`                                  |
