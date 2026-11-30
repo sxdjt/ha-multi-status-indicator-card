@@ -487,11 +487,15 @@ class MultiStatusIndicatorCard extends HTMLElement {
     if (!this._root) {
       this.appendChild(this._createStyles());
       this._root = document.createElement('ha-card');
+      // Fills its slot when the slot has a height (rows set in a sections view's Layout
+      // tab); see .msic-card. A class, not an inline style: _render() sets the card's
+      // inline style with cssText, which wiped an inline height on every render, so from
+      // 2026-04 to 2026-11 the card never filled its slot (guide D7 rows sweep)
+      this._root.classList.add('msic-card');
       this.appendChild(this._root);
       // Fill the full grid cell height in sections view
       this.style.display = 'block';
       this.style.height = '100%';
-      this._root.style.height = '100%';
     }
     // Render if we have config and hass
     if (this._config && this._hass) {
@@ -506,11 +510,23 @@ class MultiStatusIndicatorCard extends HTMLElement {
   _createStyles() {
     const style = document.createElement('style');
     style.textContent = `
+      /* Sections view with rows set in the Layout tab: HA fixes the slot height and the
+         card fills it, the item rows sharing the space. Without set rows (and in masonry)
+         the slot has no height, these 100% heights resolve to auto, and the card is as
+         tall as its content. A slot too short for the items clips at the card's edge
+         instead of drawing over the card below (guide D7) */
+      .msic-card {
+        height: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
       .msic-container {
         padding: 4px;
         display: flex;
         flex-direction: column;
         gap: 2px;
+        height: 100%;
+        box-sizing: border-box;
       }
       .msic-title {
         font-size: 14px;
@@ -520,6 +536,8 @@ class MultiStatusIndicatorCard extends HTMLElement {
       .msic-grid {
         display: grid;
         gap: 4px;
+        /* Takes the height the title leaves; auto rows stretch into it */
+        flex: 1 1 auto;
       }
       .msic-item {
         display: flex;
@@ -907,7 +925,8 @@ class MultiStatusIndicatorCard extends HTMLElement {
 
   // Sections view (grid layout) sizing. rows: 'auto' makes the card exactly as tall as its
   // content. A row estimate ran short once long names wrapped, and the card below drew
-  // over this one (guide D7; same fix as heatmap #19 and canvas-gauge C1)
+  // over this one (guide D7; same fix as heatmap #19 and canvas-gauge C1). Rows the user
+  // sets in the Layout tab still override 'auto'; the card then fills them (.msic-card)
   getGridOptions() {
     return {
       rows: 'auto',

@@ -46,6 +46,12 @@ Yes, this is similar to the default HA [Glance card](https://www.home-assistant.
 
 Every option, card-level and per-item, can also be set in the visual editor.
 
+**Card height.** By default the card is as tall as its items. In a sections view you can give
+it a number of rows in the card's **Layout** tab (`grid_options.rows` in YAML); it then fills
+exactly that height and the rows of items share the space, so it lines up with the cards
+beside it. If the items need more room than the rows give, the card is cut off at its bottom
+edge rather than drawing over the card below: add rows or `columns`.
+
 ### Item Options
 
 | Option              | Type    | Default                             | Description                              |

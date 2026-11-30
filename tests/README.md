@@ -34,6 +34,7 @@ Every function and every branch in `multi-status-indicator-card.js` is covered (
 | File | Covers |
 |------|--------|
 | `card.test.mjs` | Registration, default rendering, empty state, unavailable items, name fallbacks, escaping (state, names, config values), fallback services and read-only domains, media_player, held keys, sizing |
+| `card-fill.test.mjs` | Filling a slot with set rows: the `msic-card` class survives renders (an inline height did not), the fill and clip CSS, the empty state |
 | `card-lifecycle.test.mjs` | Card picker (`getEntitySuggestion`, `getStubConfig`, `getConfigElement`), `setConfig`/`hass`/connect ordering, re-render only on watched entity changes, per-item overrides, relative-time hydration, ON rules per domain |
 | `card-interaction.test.mjs` | Service per domain, error notification, click, keyboard (Enter, Space, Shift+Enter, repeat), long-press with mocked timers |
 | `editor.test.mjs` | Title, color validation, Add Entity, numeric names, `setConfig` after the first render (YAML edits vs HA's echo), panel header |

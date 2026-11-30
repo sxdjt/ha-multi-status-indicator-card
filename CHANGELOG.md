@@ -7,6 +7,10 @@ and this project uses [CalVer](https://calver.org/) (`YYYY.M.D`) versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- The card ignored the rows set in a sections view's Layout tab (`grid_options.rows`). It kept the height of its items, leaving a gap under a tall slot or running a few px into the card below a short one. It was meant to fill its slot since v2.3.1 (April 2026), but every update of the card wiped the height it filled the slot with. The card now fills the slot exactly and its rows of items share the space. Items that need more room than the slot has are cut off at the card's edge instead of drawing over the next card. Without set rows the card is as tall as its items, as before.
+
 ## [2026.11.28] - 2026-11-28
 
 Stable release of the 2026.11.26-beta.1 pre-release (details in its entry below). The README option tables now list required options first, then the rest A-Z.
